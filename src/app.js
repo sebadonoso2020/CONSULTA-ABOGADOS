@@ -1,6 +1,12 @@
 import cors from 'cors';
-app.use(cors()); // Permite que el HTML envíe peticiones al backend
 
+const app = express();
+
+// Habilitar CORS para recibir solicitudes desde GitHub Pages
+app.use(cors()); 
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 import express from 'express';
 import dotenv from 'dotenv';
 import casesRouter from './routes/cases.js';
